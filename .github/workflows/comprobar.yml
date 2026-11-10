@@ -1,0 +1,31 @@
+# Comprueba las APIs cada hora y guarda los resultados en Neon.
+name: Comprobar APIs
+
+on:
+  schedule:
+    # Cada hora en el minuto 17 (a las en punto GitHub va saturado y los cron se retrasan)
+    - cron: "17 * * * *"
+  workflow_dispatch:   # botón "Run workflow" para lanzarlo a mano
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: ".python-version"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Comprobar APIs
+        run: python -m checker.comprobar
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

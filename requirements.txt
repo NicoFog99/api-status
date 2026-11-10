@@ -1,0 +1,11 @@
+fastapi==0.162.2
+Jinja2==3.1.6
+psycopg[binary]==3.3.8
+python-decouple==3.8
+requests==2.34.2
+SQLAlchemy==2.1.8
+tzdata==2026.6
+uvicorn[standard]==0.54.0
+# Solo para los tests
+httpx2==2.16.0
+pytest==9.2.0

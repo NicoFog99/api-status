@@ -1,0 +1,15 @@
+[
+  {"nombre": "APIHub (demo)", "url": "https://apihub-09o7.onrender.com/api/apis/", "timeout": 90},
+  {"nombre": "Bored API", "url": "https://bored-api.appbrewery.com/random"},
+  {"nombre": "CoinGecko", "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur"},
+  {"nombre": "CountriesNow", "url": "https://countriesnow.space/api/v0.1/countries"},
+  {"nombre": "Fruityvice", "url": "https://www.fruityvice.com/api/fruit/apple"},
+  {"nombre": "IP-API", "url": "http://ip-api.com/json/8.8.8.8"},
+  {"nombre": "JokeAPI", "url": "https://v2.jokeapi.dev/joke/Any?safe-mode"},
+  {"nombre": "NASA APOD", "url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY"},
+  {"nombre": "Open Notify (ISS)", "url": "http://api.open-notify.org/iss-now.json"},
+  {"nombre": "Open-Meteo", "url": "https://api.open-meteo.com/v1/forecast?latitude=28.4556&longitude=-16.2825&current_weather=true"},
+  {"nombre": "PokeAPI", "url": "https://pokeapi.co/api/v2/pokemon/ditto"},
+  {"nombre": "TheMealDB", "url": "https://www.themealdb.com/api/json/v1/1/random.php"},
+  {"nombre": "wttr.in", "url": "https://wttr.in/Madrid?format=j1"}
+]

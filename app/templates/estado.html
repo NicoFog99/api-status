@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estado y disponibilidad de las APIs del catálogo de APIHub, comprobadas cada hora.">
+  <title>Estado de las APIs</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='estilos.css') }}">
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <h1>Estado de las APIs</h1>
+      <p class="subtitulo">Comprobadas cada hora con GitHub Actions ·
+        Última comprobación: {{ estado.ultima_comprobacion | hora_local }} (hora de Canarias)</p>
+    </header>
+
+    {% if estado.total == 0 %}
+      <div class="resumen neutro">Todavía no hay comprobaciones guardadas.</div>
+    {% elif estado.caidas == 0 %}
+      <div class="resumen bien">✔ Las {{ estado.total }} APIs funcionan correctamente</div>
+    {% else %}
+      <div class="resumen mal">✖ {{ estado.caidas }} de {{ estado.total }} APIs con incidencias</div>
+    {% endif %}
+
+    <section class="lista">
+      {% for api in estado.apis %}
+      <article class="api">
+        <div class="cabecera">
+          <span class="punto {{ 'bien' if api.ok else 'mal' }}" aria-hidden="true"></span>
+          <h2>{{ api.nombre }}</h2>
+          <span class="etiqueta {{ 'bien' if api.ok else 'mal' }}">
+            {{ 'Operativa' if api.ok else (api.error or 'Error') }}
+          </span>
+        </div>
+
+        <div class="barra" aria-label="Últimas {{ api.barra | length }} comprobaciones">
+          {% for c in api.barra %}
+          <span class="hueco {{ 'bien' if c.ok else 'mal' }}"
+                title="{{ c.momento | hora_local }} · {{ c.codigo or 'sin respuesta' }} · {{ c.ms | duracion }}"></span>
+          {% endfor %}
+        </div>
+        <div class="leyenda-barra"><span>hace {{ api.barra | length }} h</span><span>ahora</span></div>
+
+        <dl class="datos">
+          <div><dt>24 h</dt><dd>{{ api.disponibilidad_24h | porcentaje }}</dd></div>
+          <div><dt>7 días</dt><dd>{{ api.disponibilidad_7d | porcentaje }}</dd></div>
+          <div><dt>30 días</dt><dd>{{ api.disponibilidad_30d | porcentaje }}</dd></div>
+          <div><dt>Tiempo medio</dt><dd>{{ api.ms_medio_24h | duracion }}</dd></div>
+        </dl>
+      </article>
+      {% endfor %}
+    </section>
+
+    <footer>
+      Proyecto de <a href="https://github.com/NicoFog99">Nicoló Foglino</a> ·
+      <a href="https://github.com/NicoFog99/api-status">Código en GitHub</a> ·
+      <a href="/docs">API (JSON)</a>
+    </footer>
+  </main>
+</body>
+</html>

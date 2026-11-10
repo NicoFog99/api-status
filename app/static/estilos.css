@@ -1,0 +1,49 @@
+:root {
+  --fondo: #0b1020;
+  --tarjeta: #141b2e;
+  --borde: #232c45;
+  --texto: #e6e9f2;
+  --suave: #8b93a7;
+  --bien: #22c55e;
+  --mal: #ef4444;
+  --sin-datos: #3a4360;
+}
+@media (prefers-color-scheme: light) {
+  :root { --fondo: #f5f7fb; --tarjeta: #fff; --borde: #e3e7ef; --texto: #1b2233; --suave: #5d667a; --sin-datos: #d5dae5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+       font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+.contenedor { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
+.subtitulo { margin: 0 0 1.5rem; color: var(--suave); font-size: .9rem; }
+
+.resumen { padding: 1rem 1.25rem; border-radius: 10px; font-weight: 600; margin-bottom: 1.5rem; }
+.resumen.bien { background: color-mix(in srgb, var(--bien) 15%, transparent); color: var(--bien); }
+.resumen.mal { background: color-mix(in srgb, var(--mal) 15%, transparent); color: var(--mal); }
+.resumen.neutro { background: var(--tarjeta); color: var(--suave); }
+
+.lista { display: grid; gap: .9rem; }
+.api { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 1rem 1.25rem; }
+.cabecera { display: flex; align-items: center; gap: .6rem; }
+.cabecera h2 { font-size: 1.05rem; margin: 0; flex: 1; }
+.punto { width: 10px; height: 10px; border-radius: 50%; }
+.punto.bien { background: var(--bien); }
+.punto.mal { background: var(--mal); }
+.etiqueta { font-size: .8rem; font-weight: 600; }
+.etiqueta.bien { color: var(--bien); }
+.etiqueta.mal { color: var(--mal); }
+
+.barra { display: flex; gap: 3px; margin: .9rem 0 .25rem; height: 28px; }
+.hueco { flex: 1; border-radius: 3px; background: var(--sin-datos); }
+.hueco.bien { background: var(--bien); }
+.hueco.mal { background: var(--mal); }
+.leyenda-barra { display: flex; justify-content: space-between; color: var(--suave); font-size: .75rem; }
+
+.datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .9rem 0 0; }
+.datos dt { color: var(--suave); font-size: .75rem; }
+.datos dd { margin: 0; font-weight: 600; }
+@media (max-width: 520px) { .datos { grid-template-columns: repeat(2, 1fr); } }
+
+footer { margin-top: 2rem; color: var(--suave); font-size: .85rem; text-align: center; }
