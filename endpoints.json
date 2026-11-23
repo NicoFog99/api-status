@@ -1,5 +1,5 @@
 [
-  {"nombre": "MYTHOS", "url": "https://mythosleader.com/"}
+  {"nombre": "MYTHOS", "url": "https://mythosleader.com/"},
   {"nombre": "APIHub (demo)", "url": "https://apihub-09o7.onrender.com/api/apis/", "timeout": 90},
   {"nombre": "Bored API", "url": "https://bored-api.appbrewery.com/random"},
   {"nombre": "CoinGecko", "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur"},
