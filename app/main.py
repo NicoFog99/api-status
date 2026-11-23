@@ -1,6 +1,8 @@
 # main.py
 # Página pública de estado. Solo lee la base de datos: las comprobaciones las hace GitHub Actions.
 # Uso en local: uvicorn app.main:app --reload
+import os
+from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -27,6 +29,14 @@ async def lifespan(app):
 
 app = FastAPI(title='API Status', lifespan=lifespan,
               description='Disponibilidad de las APIs del catálogo de APIHub, comprobadas cada hora.')
+# Webs que pueden pedir datos a esta API desde el navegador (separadas por comas)
+origenes = [o.strip() for o in os.environ.get('CORS_ORIGINS', '').split(',') if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origenes,
+    allow_methods=['GET'],
+)
+
 app.mount('/static', StaticFiles(directory=CARPETA / 'static'), name='static')
 plantillas = Jinja2Templates(directory=CARPETA / 'templates')
 
