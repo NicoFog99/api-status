@@ -9,6 +9,9 @@ from sqlalchemy import select
 
 from checker.db import comprobaciones
 
+# Servicios propios: van siempre al principio de la lista
+PROPIOS = {'APIHub (demo)', 'MYTHOS'}
+
 HORAS_BARRA = 24   # cuántas comprobaciones se dibujan en la barra de historial
 
 
@@ -61,7 +64,7 @@ def calcular_estado(conn, ahora=None):
         })
 
     # Primero las que fallan, luego por nombre
-    apis.sort(key=lambda a: (a['ok'], a['nombre'].lower()))
+    apis.sort(key=lambda a: (a['nombre'] not in PROPIOS, a['ok'], a['nombre'].lower()))
     caidas = sum(not a['ok'] for a in apis)
     ultima_global = max((a['ultima_comprobacion'] for a in apis), default=None)
     return {'apis': apis, 'total': len(apis), 'caidas': caidas, 'ultima_comprobacion': ultima_global}
