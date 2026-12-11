@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from app.estado import calcular_estado
 from checker.db import comprobaciones, crear_motor
 
-AHORA = datetime(2026, 11, 10, 12, 17, tzinfo=timezone.utc)
+# Fecha relativa a hoy: la página y /api/estado leen los últimos 30 días contando desde la hora real,
+# así que unos datos con fecha fija dejan de verse cuando pasan 30 días y los tests fallan.
+AHORA = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(minutes=1)
 
 
 @pytest.fixture
